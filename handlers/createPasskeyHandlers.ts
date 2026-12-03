@@ -3,26 +3,33 @@ import { HttpStatus, TwoFactorErrorCode, errorMessage, respondWithStatus } from 
 import type { VerificationResult } from "../utils/types.js";
 
 export function createPasskeyHandlers(ctx: any) {
+  // returns a 403 response when the 2FA confirmation fails, nothing when it passes
+  const rejectUnconfirmed = async ({ body, adminUser, response, cookies, headers }) => {
+    const verificationResult = await ctx.verifyMfaConfirmation(body?.confirmationResult, {
+      adminUser: adminUser,
+      userPk: adminUser.pk,
+      cookies: cookies,
+      response: response,
+      extra: {
+        headers,
+      } as HttpExtra
+    });
+    if (!verificationResult || !('ok' in verificationResult)) {
+      return respondWithStatus(
+        { ok: false, error: 'error' in verificationResult ? verificationResult.error : 'Verification failed' },
+        response,
+        HttpStatus.FORBIDDEN,
+      );
+    }
+  };
+
   return {
     createRegistrationOptions: async ({ body, adminUser, response, cookies, headers }) => {
       const mode = body?.mode;
 
-      const confirmationResult = body?.confirmationResult;
-      const verificationResult = await ctx.verifyMfaConfirmation(confirmationResult, {
-        adminUser: adminUser,
-        userPk: adminUser.pk,
-        cookies: cookies,
-        response: response,
-        extra: {
-          headers,
-        } as HttpExtra
-      });
-      if (!verificationResult || !('ok' in verificationResult)) {
-        return respondWithStatus(
-          { ok: false, error: 'error' in verificationResult ? verificationResult.error : 'Verification failed' },
-          response,
-          HttpStatus.FORBIDDEN,
-        );
+      const rejected = await rejectUnconfirmed({ body, adminUser, response, cookies, headers });
+      if (rejected) {
+        return rejected;
       }
 
       const registrationOptions = await ctx.passkeyService.createRegistrationOptions(mode, adminUser, response);
@@ -55,7 +62,12 @@ export function createPasskeyHandlers(ctx: any) {
       return ctx.passkeyService.getPasskeys(adminUser);
     },
 
-    deletePasskey: async ({ body, adminUser, response }) => {
+    deletePasskey: async ({ body, adminUser, response, cookies, headers }) => {
+      const rejected = await rejectUnconfirmed({ body, adminUser, response, cookies, headers });
+      if (rejected) {
+        return rejected;
+      }
+
       const deleteResult = await ctx.passkeyService.deletePasskey(body.passkeyId, adminUser);
       if (!deleteResult.ok) {
         return respondWithStatus(deleteResult, response, HttpStatus.NOT_FOUND);

@@ -62,8 +62,8 @@ export function registerPasskeyEndpoints(server: IHttpServer, handlers: any): vo
     },
     noAuth: false,
     request_schema: deletePasskeyBodySchema,
-    handler: async ({ body, adminUser, response }) => {
-      return handlers.deletePasskey({ body, adminUser, response });
+    handler: async ({ body, adminUser, response, cookies, headers }) => {
+      return handlers.deletePasskey({ body, adminUser, response, cookies, headers });
     },
   });
 

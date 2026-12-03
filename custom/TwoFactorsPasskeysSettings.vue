@@ -131,7 +131,7 @@
 
 <script setup lang="ts">
     import { callAdminForthApi, formatDateTime } from '@/utils';
-    import adminforth, { useAdminforth } from '@/adminforth';
+    import adminforth from '@/adminforth';
     import { onMounted, ref, Ref } from 'vue';
     import { useI18n } from 'vue-i18n';
     import { Button, Card, Dialog, Tooltip, Spinner, Input } from '@/afcl';
@@ -287,29 +287,31 @@
     }
 
     async function confirmAndDelete(passkeyId: string) {
-        const { confirm } = useAdminforth();
-        const confirmed = await confirm({
-            title: t('Remove passkey'),
-            message: t('Are you sure you want to remove this passkey?'),
-            yes: t('Remove'),
-            no: t('Cancel'),
-        });
-        if (confirmed) deletePasskey(passkeyId);
+        let confirmationResult: TwoFaConfirmationResult;
+        try {
+            confirmationResult = await twoFactorsAuth.get2FaConfirmationResult(
+                t('To remove passkey first verify yourself')
+            );
+        } catch {
+            // user cancelled 2FA dialog
+            return;
+        }
+        deletePasskey(passkeyId, confirmationResult);
     }
 
-    async function deletePasskey(passkeyId: string) {
+    async function deletePasskey(passkeyId: string, confirmationResult: TwoFaConfirmationResult) {
         try {
             const response = await callAdminForthApi({
                 path: '/plugin/passkeys/deletePasskey',
                 method: 'DELETE',
-                body: { passkeyId },
+                body: { passkeyId, confirmationResult },
             });
             if (response.ok) {
                 adminforth.alert({ message: t('Passkey deleted successfully!'), variant: 'success' });
                 getPasskeys();
             } else {
-                console.error('Error deleting passkey:', response?.error);
-                adminforth.alert({ message: t('Error deleting passkey.'), variant: 'warning' });
+                console.error('Error deleting passkey:', response.error);
+                adminforth.alert({ message: response.error ?? t('Error deleting passkey.'), variant: 'warning' });
             }
         } catch (error) {
             console.error('Error deleting passkey:', error);

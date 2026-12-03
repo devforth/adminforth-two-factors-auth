@@ -30,6 +30,7 @@ export const finishRegistrationBodySchema = z.object({
 
 export const deletePasskeyBodySchema = z.object({
   passkeyId: z.string(),
+  confirmationResult: z.record(z.string(), z.any()),
 }).strict();
 
 export const renamePasskeyBodySchema = z.object({
