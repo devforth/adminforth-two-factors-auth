@@ -20,18 +20,18 @@
             <span class="flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-lightPrimary/10 text-xs font-semibold text-lightPrimary dark:bg-darkPrimary/20 dark:text-darkPrimary">1</span>
             {{ $t('Scan the QR code with your authenticator app') }}
           </p>
-          <div class="flex items-center gap-4 rounded-lg border border-lightDialogBreakLine bg-lightSecondaryDarken p-3.5 dark:border-darkDialogBreakLine dark:bg-darkSecondaryLighten">
+          <div class="flex flex-col items-center gap-3.5 rounded-lg border border-lightDialogBreakLine bg-lightSecondaryDarken p-5 dark:border-darkDialogBreakLine dark:bg-darkSecondaryLighten">
             <!-- a QR code needs a white ground to be scanned, in the dark theme too -->
-            <div class="w-32 h-32 shrink-0 rounded-lg bg-white p-2">
+            <div class="w-60 max-w-full aspect-square rounded-lg bg-white p-2">
               <img v-if="totpQrCode" :src="totpQrCode" class="af-qr-code w-full h-full" alt="QR code" />
             </div>
-            <div class="flex min-w-0 flex-col gap-2">
-              <p class="text-sm leading-5 text-lightInputIconColor dark:text-darkInputIconColor">{{ $t('Setting up on this device?') }}</p>
+            <p class="flex flex-wrap items-center justify-center gap-1.5 text-center text-sm leading-5 text-lightInputIconColor dark:text-darkInputIconColor">
+              {{ $t('Setting up on this device?') }}
               <Link :to="totpUri" class="inline-flex items-center gap-1.5 text-sm">
                 {{ $t('Open in authenticator app') }}
                 <IconExternalLink class="w-4 h-4" />
               </Link>
-            </div>
+            </p>
           </div>
         </div>
 
@@ -123,7 +123,8 @@ const totpUri = computed(() => {
   const label = `${encodeURIComponent(issuer)}:${encodeURIComponent(userName)}`;
   return `otpauth://totp/${label}?secret=${newSecret}&issuer=${encodeURIComponent(issuer)}`;
 });
-const totpQrCode = useQRCode(totpUri, { width: 200, margin: 1 });
+// 2x of the shown 224px, so the code stays sharp on retina screens
+const totpQrCode = useQRCode(totpUri, { width: 448, margin: 1 });
 
   
 function parseJwt(token) {
