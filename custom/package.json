@@ -10,9 +10,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@vueuse/core": "^14.3.0",
-    "@vueuse/integrations": "^14.4.0",
-    "dayjs": "^1.11.18",
+    "@vueuse/integrations": "^15.1.0",
     "qrcode": "^1.5.4"
   }
 }
