@@ -30,6 +30,9 @@ const aaguids: Record<string, AaguidEntry> = JSON.parse(
   )
 );
 
+// Ed25519, ES256, RS256: the v13 list. v14 defaults add ML-DSA-44 (not verifiable on Node 22) and ES384 (14.2).
+const SUPPORTED_ALGORITHM_IDS = [-8, -7, -257];
+
 type PasskeyAuthenticationPayload = {
   response: string;
   origin: string;
@@ -203,6 +206,7 @@ export class PasskeyService {
       userName: user.name,
       userDisplayName: user.displayName,
       excludeCredentials,
+      supportedAlgorithmIDs: SUPPORTED_ALGORITHM_IDS,
       authenticatorSelection: {
         authenticatorAttachment,
         requireResidentKey: this.options.passkeys?.settings.authenticatorSelection.requireResidentKey ?? true,
@@ -243,6 +247,7 @@ export class PasskeyService {
         expectedChallenge,
         expectedOrigin,
         expectedRPID,
+        supportedAlgorithmIDs: SUPPORTED_ALGORITHM_IDS,
         requireUserVerification: this.options.passkeys?.settings.authenticatorSelection.userVerification === 'discouraged' ? false : true,
       });
 
