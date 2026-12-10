@@ -27,7 +27,7 @@
   "author": "DevForth (https://devforth.io)",
   "license": "MIT",
   "dependencies": {
-    "@simplewebauthn/server": "^13.2.1",
+    "@simplewebauthn/server": "^14.1.0",
     "otpauth": "^9.6.0",
     "zod": "^4.6.7"
   },
