@@ -311,6 +311,8 @@ export default class TwoFactorsAuthPlugin extends AdminForthPlugin {
         }
       }
 
+      this.options.passkeys.settings.authenticatorSelection ??= {};
+
       if (!this.options.passkeys.settings.user) {
         throw new Error('Passkeys settings.user is required');
       }
