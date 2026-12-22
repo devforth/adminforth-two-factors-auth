@@ -28,6 +28,8 @@
         suggestPasskey = window.localStorage.getItem('suggestPasskey');
         let userSkippedSetup = window.localStorage.getItem('twofa-skip-setup');
         if ( suggestPasskey === 'true' && userSkippedSetup !== 'true') {
+        window.localStorage.setItem('lastSuggestionDate', currentDate.toString());
+        window.localStorage.setItem('suggestPasskey', 'false');
         adminforth.alert({
             message: 'Do you want to add passkey?', 
             variant: 'info', 
