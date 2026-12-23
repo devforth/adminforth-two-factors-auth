@@ -26,7 +26,7 @@ export function createTwoFaHandlers(ctx: any) {
         return respondWithStatus({ error: 'Login session expired. Please log in again.' }, response, HttpStatus.FORBIDDEN)
       }
 
-      if (decoded.newSecret) {
+      if (decoded.newSecret && !ctx.userRepository.getSecret(decoded.dbUser)) {
         const verified = body.skip && decoded.userCanSkipSetup ? true : ctx.totpService.verifySecret(decoded.newSecret, body.code);
         if (verified) {
           if (!body.skip) {
