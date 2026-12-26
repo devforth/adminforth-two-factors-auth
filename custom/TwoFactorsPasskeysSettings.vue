@@ -123,7 +123,7 @@
 
         <TwoFaHint class="af-passkeys-info mt-6 w-full md:w-fit">
             <template #icon><IconInfo class="af-passkeys-info-icon w-5 h-5" /></template>
-            {{$t('Passkeys are a more secure alternative to passwords. They use your device\'s biometrics or PIN and are resistant to phishing attacks.')}}
+            {{$t("Passkeys are a more secure alternative to passwords. They use your device's biometrics or PIN and are resistant to phishing attacks.")}}
         </TwoFaHint>
 
     </div>

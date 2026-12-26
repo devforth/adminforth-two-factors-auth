@@ -104,7 +104,7 @@ export function createTwoFaHandlers(ctx: any) {
         : null;
       const expireInDuration = rememberMe
         ? (rememberDaysAfterPasskeyLogin ?? ctx.adminforth.config.auth.rememberMeDuration ?? '30d')
-        : '1d';
+        : /^[1-9]\d*[smhd]$/.test(process.env.ADMINFORTH_AUTH_EXPIRESIN) ? process.env.ADMINFORTH_AUTH_EXPIRESIN : '1d';
 
       const extra = {
         headers,

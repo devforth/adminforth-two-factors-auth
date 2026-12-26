@@ -46,7 +46,7 @@ export interface PluginOptions extends PluginsCommonOptions {
     /**
      * Time the user has to complete 2FA setup / enter the OTP code before the temporary
      * login session expires. Increase it if users don't have enough time to scan the QR
-     * code and enter the code. Default is '5m'.
+     * code and enter the code. Default is '1m'.
      */
     totpSetupValidityPeriod?: PeriodString; // e.g. '5m', '10m', '15m'. Default is '1m'
 
@@ -151,7 +151,7 @@ export interface PluginOptions extends PluginsCommonOptions {
             authenticatorSelection?: {
                 /**
                  * The preferred authenticator attachment. It can be either "platform", "cross-platform" or "both".
-                 * Default to "platform".
+                 * Default to "both".
                  */
                 authenticatorAttachment?: 'platform' | 'cross-platform' | 'both';
                 /**
