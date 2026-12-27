@@ -64,6 +64,7 @@ export function createPasskeyHandlers(ctx: any) {
     },
 
     getPasskeys: async ({ adminUser }) => {
+      if (!ctx.options.passkeys) return { ok: true, data: [] };
       return ctx.passkeyService.getPasskeys(adminUser);
     },
 
