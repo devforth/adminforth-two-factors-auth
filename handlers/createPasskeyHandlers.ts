@@ -23,8 +23,11 @@ export function createPasskeyHandlers(ctx: any) {
     }
   };
 
+  const passkeysDisabled = (response) => respondWithStatus({ ok: false, error: 'Passkeys are not enabled' }, response, HttpStatus.FORBIDDEN);
+
   return {
     createRegistrationOptions: async ({ body, adminUser, response, cookies, headers }) => {
+      if (!ctx.options.passkeys) return passkeysDisabled(response);
       const mode = body?.mode;
 
       const rejected = await rejectUnconfirmed({ body, adminUser, response, cookies, headers });
@@ -40,6 +43,7 @@ export function createPasskeyHandlers(ctx: any) {
     },
 
     finishRegistration: async ({ body, adminUser, cookies, response }) => {
+      if (!ctx.options.passkeys) return passkeysDisabled(response);
       const registrationResult = await ctx.passkeyService.finishRegistration(body, adminUser, cookies);
       if (!registrationResult.ok) {
         return respondWithStatus(registrationResult, response, HttpStatus.FORBIDDEN);
@@ -48,6 +52,7 @@ export function createPasskeyHandlers(ctx: any) {
     },
 
     createLoginOptions: async ({ response, headers }) => {
+      if (!ctx.options.passkeys) return passkeysDisabled(response);
       if (!(await ctx.checkPasskeyLoginRateLimit(headers))) {
         return respondWithStatus({ error: 'Too many login attempts, please try again later' }, response, HttpStatus.TOO_MANY_REQUESTS);
       }
@@ -63,6 +68,7 @@ export function createPasskeyHandlers(ctx: any) {
     },
 
     deletePasskey: async ({ body, adminUser, response, cookies, headers }) => {
+      if (!ctx.options.passkeys) return passkeysDisabled(response);
       const rejected = await rejectUnconfirmed({ body, adminUser, response, cookies, headers });
       if (rejected) {
         return rejected;
@@ -76,6 +82,7 @@ export function createPasskeyHandlers(ctx: any) {
     },
 
     renamePasskey: async ({ body, adminUser, response }) => {
+      if (!ctx.options.passkeys) return passkeysDisabled(response);
       const renameResult = await ctx.passkeyService.renamePasskey(body.passkeyId, body.newName, adminUser);
       if (!renameResult.ok) {
         return respondWithStatus(renameResult, response, HttpStatus.NOT_FOUND);

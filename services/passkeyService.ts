@@ -181,10 +181,12 @@ export class PasskeyService {
     if (!userInfo) {
        return errorResult('User not found');
      }
+    const { nameField, displayNameField } = this.options.passkeys.settings.user;
+    const name = userInfo[nameField] || userInfo[this.adminforth.config.auth.usernameField] || String(adminUser.pk);
     const user = {
       pk: adminUser.pk,
-      name: userInfo[this.options.passkeys?.settings.user.nameField],
-      displayName: userInfo[this.options.passkeys?.settings.user.displayNameField] ? userInfo[this.options.passkeys?.settings.user.displayNameField] : userInfo[this.options.passkeys?.settings.user.nameField],
+      name,
+      displayName: userInfo[displayNameField] || name,
     };
     const excludeCredentials = [];
     const temp = await this.passkeyRepository.listByUserId(adminUser.pk);
