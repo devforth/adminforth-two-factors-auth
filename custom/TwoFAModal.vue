@@ -1,9 +1,9 @@
 <template>
-    <div class="af-two-factors-modal fixed inset-0 z-[9999] flex items-center justify-center bg-lightScrim dark:bg-darkScrim top-0 bottom-0 left-0 right-0 px-4"
+    <div class="af-two-factors-modal fixed inset-0 z-9999 flex items-center justify-center bg-scrim top-0 bottom-0 left-0 right-0 px-4"
     v-if="modelShow && (isLoading === false)">
       <!-- the card floats over the page here, so it takes the shadow of floating layers -->
       <TwoFaCard
-        class="shadow-popover dark:shadow-darkPopover"
+        class="shadow-popover"
         :class="`af-two-factor-modal-${modalMode}`"
         :title="dialogTitle"
         :subtitle="subtitles[modalMode]"
@@ -11,14 +11,14 @@
         closable
         @close="onCancel"
       >
-        <pre v-if="dialogDetails" class="af-2fa-details max-h-60 overflow-auto rounded-lg border border-lightDialogBreakLine bg-lightSecondaryDarken p-3 text-xs text-lightInputText dark:border-darkDialogBreakLine dark:bg-darkSecondaryLighten dark:text-darkInputText">{{ dialogDetails }}</pre>
+        <pre v-if="dialogDetails" class="af-2fa-details max-h-60 overflow-auto rounded-lg border border-border bg-surface-hover p-3 text-xs text-text">{{ dialogDetails }}</pre>
 
         <div v-if="confirmItems.length" class="af-2fa-actions">
-          <p class="mb-2 text-xs font-medium uppercase tracking-wider text-lightInputIconColor dark:text-darkInputIconColor">{{ $t('You are approving') }}</p>
-          <ul class="af-2fa-actions-list max-h-60 overflow-auto divide-y divide-lightDialogBreakLine rounded-lg border border-lightDialogBreakLine bg-lightSecondaryDarken dark:divide-darkDialogBreakLine dark:border-darkDialogBreakLine dark:bg-darkSecondaryLighten">
+          <p class="mb-2 text-xs font-medium uppercase tracking-wider text-text-muted">{{ $t('You are approving') }}</p>
+          <ul class="af-2fa-actions-list max-h-60 overflow-auto divide-y divide-border rounded-lg border border-border bg-surface-hover">
             <li v-for="(item, i) in confirmItems" :key="i" class="flex gap-3 px-3.5 py-3">
-              <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-lightPrimary dark:bg-darkPrimary"></span>
-              <span class="min-w-0 text-base leading-6 break-words text-lightInputText dark:text-darkInputText">{{ item }}</span>
+              <span aria-hidden="true" class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-primary"></span>
+              <span class="min-w-0 text-base leading-6 wrap-break-word text-text">{{ item }}</span>
             </li>
           </ul>
         </div>
@@ -28,7 +28,7 @@
           <template #icon><IconFingerprint class="w-5 h-5" /></template>
           {{ $t('Your browser will ask for Touch ID, Windows Hello or a security key.') }}
         </TwoFaHint>
-        <p v-else role="status" class="af-2fa-grace-notice flex items-start gap-2.5 rounded-lg border border-lightSuccessBorder bg-lightSuccessSoft px-3.5 py-3 text-sm leading-5 text-lightSuccess dark:border-darkSuccessBorder dark:bg-darkSuccessSoft dark:text-darkSuccess">
+        <p v-else role="status" class="af-2fa-grace-notice flex items-start gap-2.5 rounded-lg border border-success-border bg-success-soft px-3.5 py-3 text-sm leading-5 text-success">
           <IconCircleCheck class="w-5 h-5 shrink-0" />
           {{ $t('You verified recently, so no code is needed.') }}
         </p>

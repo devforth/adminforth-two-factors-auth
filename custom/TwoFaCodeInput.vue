@@ -2,7 +2,7 @@
   <div class="af-2fa-code">
     <div :id="LABEL_ID">
       <slot name="label">
-        <p class="mb-2 text-sm font-medium text-lightInputText dark:text-darkInputText">{{ $t('Authenticator code') }}</p>
+        <p class="mb-2 text-sm font-medium text-text">{{ $t('Authenticator code') }}</p>
       </slot>
     </div>
     <div class="af-2fa-otp-root flex justify-center">

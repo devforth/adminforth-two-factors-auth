@@ -1,12 +1,5 @@
 <template>
-  <div class="relative flex items-center justify-center min-h-screen bg-lightHtml dark:bg-darkHtml"
-    :style="coreStore.config?.loginBackgroundImage && coreStore.config?.loginBackgroundPosition === 'over' ? {
-      'background-image': 'url(' + loadFile(coreStore.config?.loginBackgroundImage) + ')',
-      'background-size': 'cover',
-      'background-position': 'center',
-      'background-blend-mode': coreStore.config?.removeBackgroundBlendMode ? 'normal' : 'darken'
-    }: {}"
-    >
+  <div class="af-2fa-page relative flex items-center justify-center min-h-screen bg-page">
 
     <div id="authentication-modal" class="af-two-factors-setup flex items-center justify-center w-full p-4">
       <TwoFaCard
@@ -16,16 +9,16 @@
         :error="codeError"
       >
         <div>
-          <p class="mb-3 flex items-center gap-2.5 text-sm font-medium text-lightInputText dark:text-darkInputText">
-            <span class="flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-lightPrimary/10 text-xs font-semibold text-lightPrimary dark:bg-darkPrimary/20 dark:text-darkPrimary">1</span>
+          <p class="mb-3 flex items-center gap-2.5 text-sm font-medium text-text">
+            <span class="flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary dark:bg-primary/20">1</span>
             {{ $t('Scan the QR code with your authenticator app') }}
           </p>
-          <div class="flex flex-col items-center gap-3.5 rounded-lg border border-lightDialogBreakLine bg-lightSecondaryDarken p-5 dark:border-darkDialogBreakLine dark:bg-darkSecondaryLighten">
+          <div class="flex flex-col items-center gap-3.5 rounded-lg border border-border bg-surface-hover p-5">
             <!-- a QR code needs a white ground to be scanned, in the dark theme too -->
             <div class="w-60 max-w-full aspect-square rounded-lg bg-white p-2">
               <img v-if="totpQrCode" :src="totpQrCode" class="af-qr-code w-full h-full" alt="QR code" />
             </div>
-            <p class="flex flex-wrap items-center justify-center gap-1.5 text-center text-sm leading-5 text-lightInputIconColor dark:text-darkInputIconColor">
+            <p class="flex flex-wrap items-center justify-center gap-1.5 text-center text-sm leading-5 text-text-muted">
               {{ $t('Setting up on this device?') }}
               <Link :to="totpUri" class="inline-flex items-center gap-1.5 text-sm">
                 {{ $t('Open in authenticator app') }}
@@ -36,9 +29,9 @@
         </div>
 
         <div>
-          <p class="mb-2 text-xs font-medium uppercase tracking-wider text-lightInputIconColor dark:text-darkInputIconColor">{{ $t('Or enter the key manually') }}</p>
-          <div class="flex items-center gap-2 rounded-lg border border-lightDialogBreakLine bg-lightSecondaryDarken py-1.5 pl-3.5 pr-1.5 dark:border-darkDialogBreakLine dark:bg-darkSecondaryLighten">
-            <span class="af-2fa-secret flex-1 min-w-0 select-all break-all font-mono text-sm tracking-wider text-lightInputText dark:text-darkInputText">{{ totp.newSecret }}</span>
+          <p class="mb-2 text-xs font-medium uppercase tracking-wider text-text-muted">{{ $t('Or enter the key manually') }}</p>
+          <div class="flex items-center gap-2 rounded-lg border border-border bg-surface-hover py-1.5 pl-3.5 pr-1.5">
+            <span class="af-2fa-secret flex-1 min-w-0 select-all break-all font-mono text-sm tracking-wider text-text">{{ totp.newSecret }}</span>
             <Button type="button" variant="ghost" iconOnly :aria-label="$t('Copy key')" class="af-2fa-copy-btn" @click="onCopyClick">
               <IconCopy aria-hidden="true" />
             </Button>
@@ -47,8 +40,8 @@
 
         <TwoFaCodeInput ref="codeInput" :invalid="Boolean(codeError)" @complete="handleOnComplete">
           <template #label>
-            <p class="mb-3 flex items-center gap-2.5 text-sm font-medium text-lightInputText dark:text-darkInputText">
-              <span class="flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-lightPrimary/10 text-xs font-semibold text-lightPrimary dark:bg-darkPrimary/20 dark:text-darkPrimary">2</span>
+            <p class="mb-3 flex items-center gap-2.5 text-sm font-medium text-text">
+              <span class="flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary dark:bg-primary/20">2</span>
               {{ $t('Enter the 6-digit code from the app') }}
             </p>
           </template>
@@ -72,7 +65,7 @@ import { onMounted, ref, computed, onBeforeMount } from 'vue';
 import { useCoreStore } from '@/stores/core';
 import { useUserStore } from '@/stores/user';
 import { IconCopy, IconExternalLink } from '@iconify-prerendered/vue-lucide';
-import { callAdminForthApi, loadFile } from '@/utils';
+import { callAdminForthApi } from '@/utils';
 import { useRouter } from 'vue-router';
 import { Button, Link, LinkButton } from '@/afcl';
 import adminforth from '@/adminforth';

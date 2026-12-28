@@ -1,7 +1,7 @@
 <template>
     <div class="af-passkeys flex flex-col justify-center mr-6 md:mr-12">
-        <h2 class="af-passkeys-title text-lg font-semibold tracking-tight text-lightCardTitle dark:text-darkCardTitle">{{$t('Passkeys')}}</h2>
-        <p class="af-passkeys-subtitle mt-1 text-sm text-lightCardDescription dark:text-darkCardDescription"> {{$t('Manage your passwordless authentication methods')}} </p>
+        <h2 class="af-passkeys-title text-lg font-semibold tracking-tight text-text">{{$t('Passkeys')}}</h2>
+        <p class="af-passkeys-subtitle mt-1 text-sm text-text-muted"> {{$t('Manage your passwordless authentication methods')}} </p>
 
         <div class="af-passkeys-grid mt-6 flex flex-wrap gap-4">
             <Card
@@ -11,20 +11,20 @@
                 class="af-passkey-card flex flex-col w-full h-42 lg:w-72"
             >
                 <div class="af-passkey-card-header flex items-center gap-3 mb-3">
-                    <div class="af-passkey-card-icon flex w-10 h-10 shrink-0 items-center justify-center rounded-lg bg-lightSecondaryDarken dark:bg-darkSecondaryLighten">
+                    <div class="af-passkey-card-icon flex w-10 h-10 shrink-0 items-center justify-center rounded-lg bg-surface-hover">
                         <img class="max-h-6 max-w-6" :src="coreStore.theme === 'light' ? item.light_icon : item.dark_icon" />
                     </div>
                     <div class="af-passkey-card-info flex-1 min-w-0">
-                        <p class="af-passkey-card-name font-semibold text-lightDialogHeaderText dark:text-darkDialogHeaderText truncate" :title="item.name">{{ item.name }}</p>
-                        <p class="af-passkey-card-type text-xs text-lightInputIconColor dark:text-darkInputIconColor">{{$t('Synced passkey')}}</p>
+                        <p class="af-passkey-card-name font-semibold text-text truncate" :title="item.name">{{ item.name }}</p>
+                        <p class="af-passkey-card-type text-xs text-text-muted">{{$t('Synced passkey')}}</p>
                     </div>
-                    <span class="af-passkey-card-badge shrink-0 inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-medium border-lightSuccessBorder bg-lightSuccessSoft text-lightSuccess dark:border-darkSuccessBorder dark:bg-darkSuccessSoft dark:text-darkSuccess">
+                    <span class="af-passkey-card-badge shrink-0 inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-medium border-success-border bg-success-soft text-success">
                         {{$t('Active')}}
                     </span>
                 </div>
 
-                <div class="af-passkey-card-last-used text-xs text-lightInputIconColor dark:text-darkInputIconColor mb-4">
-                    <span class="af-passkey-card-last-used-label font-medium text-lightInputText dark:text-darkInputText">{{$t('Last used')}}:</span>
+                <div class="af-passkey-card-last-used text-xs text-text-muted mb-4">
+                    <span class="af-passkey-card-last-used-label font-medium text-text">{{$t('Last used')}}:</span>
                     <span v-if="item.last_used_at" class="af-passkey-card-last-used-date ml-1">{{ formatDateTime(item.last_used_at) }}</span>
                     <span v-else class="af-passkey-card-last-used-never ml-1 italic">{{$t('Never')}}</span>
                 </div>
@@ -51,7 +51,7 @@
                         </template>
                         <div class="flex flex-col gap-2">
                             <label class="text-sm font-medium">{{$t('Current name:')}}</label>
-                            <p class="font-medium text-sm text-lightInputText dark:text-darkInputText pb-2 truncate" :title="item.name">{{ item.name }}</p>
+                            <p class="font-medium text-sm text-text pb-2 truncate" :title="item.name">{{ item.name }}</p>
                             <label class="text-sm font-medium">{{$t('Enter new passkey name:')}}</label>
                             <Input
                                 v-model="passkeysNewName"
@@ -76,12 +76,12 @@
 
             <template v-if="isInitialFinished">
                 <Tooltip v-if="!isPasskeySupported && (authenticatorAttachment === 'platform' || authenticatorAttachment === 'both')">
-                    <div class="af-passkey-add-card af-passkey-add-local flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-dashed border-lightInputBorder dark:border-darkInputBorder w-full lg:w-72 min-h-36 opacity-50 cursor-not-allowed">
-                        <div class="af-passkey-add-card-icon w-10 h-10 flex items-center justify-center rounded-full bg-lightPrimary/10 text-lightPrimary dark:bg-darkPrimary/20 dark:text-darkPrimary">
+                    <div class="af-passkey-add-card af-passkey-add-local flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-dashed border-border-control w-full lg:w-72 min-h-36 opacity-50 cursor-not-allowed">
+                        <div class="af-passkey-add-card-icon w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20">
                             <IconPlus class="w-5 h-5" />
                         </div>
-                        <p class="af-passkey-add-card-title font-medium text-lightInputText dark:text-darkInputText text-sm">{{$t('Add local passkey')}}</p>
-                        <p class="af-passkey-add-card-subtitle text-xs text-lightInputIconColor dark:text-darkInputIconColor text-center">{{$t('Register this device')}}</p>
+                        <p class="af-passkey-add-card-title font-medium text-text text-sm">{{$t('Add local passkey')}}</p>
+                        <p class="af-passkey-add-card-subtitle text-xs text-text-muted text-center">{{$t('Register this device')}}</p>
                     </div>
                     <template #tooltip>
                         <p class="max-w-64">{{$t('This browser or device is reporting partial passkey support.')}}</p>
@@ -94,14 +94,14 @@
                     type="button"
                     :disabled="isFetchingPasskey"
                     @click="addLocalPasskey"
-                    class="af-passkey-add-card af-passkey-add-local flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-dashed border-lightInputBorder dark:border-darkInputBorder enabled:hover:border-lightPrimary enabled:hover:bg-lightPrimary/5 dark:enabled:hover:border-darkPrimary dark:enabled:hover:bg-darkPrimary/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors w-full lg:w-72 min-h-36"
+                    class="af-passkey-add-card af-passkey-add-local flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-dashed border-border-control enabled:hover:border-primary enabled:hover:bg-primary/5 dark:enabled:hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors w-full lg:w-72 min-h-36"
                 >
-                    <span class="af-passkey-add-card-icon w-10 h-10 flex items-center justify-center rounded-full bg-lightPrimary/10 text-lightPrimary dark:bg-darkPrimary/20 dark:text-darkPrimary">
+                    <span class="af-passkey-add-card-icon w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20">
                         <Spinner v-if="isFetchingPasskey && addPasskeyMode === 'platform'" class="w-5 h-5" />
                         <IconPlus v-else class="w-5 h-5" />
                     </span>
-                    <span class="af-passkey-add-card-title font-medium text-lightInputText dark:text-darkInputText text-sm">{{$t('Add local passkey')}}</span>
-                    <span class="af-passkey-add-card-subtitle text-xs text-lightInputIconColor dark:text-darkInputIconColor text-center">{{$t('Register this device')}}</span>
+                    <span class="af-passkey-add-card-title font-medium text-text text-sm">{{$t('Add local passkey')}}</span>
+                    <span class="af-passkey-add-card-subtitle text-xs text-text-muted text-center">{{$t('Register this device')}}</span>
                 </button>
 
                 <button
@@ -109,14 +109,14 @@
                     type="button"
                     :disabled="isFetchingPasskey"
                     @click="addCrossDevicePasskey"
-                    class="af-passkey-add-card af-passkey-add-cross flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-dashed border-lightInputBorder dark:border-darkInputBorder enabled:hover:border-lightPrimary enabled:hover:bg-lightPrimary/5 dark:enabled:hover:border-darkPrimary dark:enabled:hover:bg-darkPrimary/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors w-full lg:w-72 min-h-36"
+                    class="af-passkey-add-card af-passkey-add-cross flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-dashed border-border-control enabled:hover:border-primary enabled:hover:bg-primary/5 dark:enabled:hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors w-full lg:w-72 min-h-36"
                 >
-                    <span class="af-passkey-add-card-icon w-10 h-10 flex items-center justify-center rounded-full bg-lightPrimary/10 text-lightPrimary dark:bg-darkPrimary/20 dark:text-darkPrimary">
+                    <span class="af-passkey-add-card-icon w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20">
                         <Spinner v-if="isFetchingPasskey && addPasskeyMode === 'cross-platform'" class="w-5 h-5" />
                         <IconPlus v-else class="w-5 h-5" />
                     </span>
-                    <span class="af-passkey-add-card-title font-medium text-lightInputText dark:text-darkInputText text-sm">{{$t('Add cross-device')}}</span>
-                    <span class="af-passkey-add-card-subtitle text-xs text-lightInputIconColor dark:text-darkInputIconColor text-center">{{$t('Use phone or security key')}}</span>
+                    <span class="af-passkey-add-card-title font-medium text-text text-sm">{{$t('Add cross-device')}}</span>
+                    <span class="af-passkey-add-card-subtitle text-xs text-text-muted text-center">{{$t('Use phone or security key')}}</span>
                 </button>
             </template>
         </div>

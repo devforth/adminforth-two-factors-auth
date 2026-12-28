@@ -1,12 +1,5 @@
 <template>
-  <div class="relative flex items-center justify-center min-h-screen bg-lightHtml dark:bg-darkHtml"
-    :style="(coreStore.config?.loginBackgroundImage && coreStore.config?.loginBackgroundPosition === 'over') ? {
-      'background-image': 'url(' + loadFile(coreStore.config?.loginBackgroundImage) + ')',
-      'background-size': 'cover',
-      'background-position': 'center',
-      'background-blend-mode': coreStore.config?.removeBackgroundBlendMode ? 'normal' : 'darken'
-    }: {}"
-  >
+  <div class="af-2fa-page relative flex items-center justify-center min-h-screen bg-page">
     <div v-if="isLoading===false" id="authentication-modal" class="af-two-factors-confirmation flex items-center justify-center w-full p-4">
       <TwoFaCard
         class="af-login-popup"
@@ -51,7 +44,7 @@
   import { onMounted, nextTick, onBeforeUnmount, ref, watch, onBeforeMount } from 'vue';
   import { useCoreStore } from '@/stores/core';
   import { useUserStore } from '@/stores/user';
-  import { callAdminForthApi, loadFile } from '@/utils';
+  import { callAdminForthApi } from '@/utils';
   import { showErrorTost } from '@/composables/useFrontendApi';
   import { Button, LinkButton, Spinner } from '@/afcl';
   import { useI18n } from 'vue-i18n';
