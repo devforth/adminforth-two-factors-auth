@@ -286,6 +286,8 @@ Here is an example:
 
 Under the hood, this metod uses websocket.
 
+Waiting `verifyAuto` calls are kept in the memory of the server process, and the modal is sent only to browser tabs whose websocket is connected to that process. If the admin panel runs on several instances, route the requests and the websocket connection of a browser to the same instance (sticky sessions). Otherwise `verifyAuto` fails with `VERIFICATION_DELIVERY_FAILED` when the tab's websocket is connected to another instance, and when the answer of the modal reaches another instance, the modal shows an error and the action fails with `VERIFICATION_TIMEOUT` after 5 minutes.
+
 To tell the user what they confirm, pass a short description of the action as the second argument:
 
 ```ts

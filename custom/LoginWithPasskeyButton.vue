@@ -4,9 +4,11 @@
     <Button
         variant="secondary"
         class="af-login-with-passkey-btn w-full gap-2 [.af-oauth-login+&]:!mt-2"
-        @click="handleLoginWithPasskey"
+        :loader="isInProgress"
+        :disabled="isInProgress"
+        @click="onClick"
     >
-      <IconFingerprint class="w-4 h-4 text-lightPrimary dark:text-darkPrimary" />
+      <IconFingerprint v-if="!isInProgress" class="w-4 h-4 text-lightPrimary dark:text-darkPrimary" />
       {{ $t('Continue with Passkey') }}
     </Button>
 
@@ -15,6 +17,7 @@
 
 
 <script setup lang="ts">
+    import { ref } from 'vue';
     import { IconFingerprint } from '@iconify-prerendered/vue-lucide';
     import { getPasskey } from "./utils.js";
     import { callAdminForthApi } from '@/utils';
@@ -27,6 +30,16 @@
     const { t } = useI18n();
     const userStore = useUserStore();
     const router = useRouter();
+    const isInProgress = ref(false);
+
+    async function onClick() {
+      isInProgress.value = true;
+      try {
+        await handleLoginWithPasskey();
+      } finally {
+        isInProgress.value = false;
+      }
+    }
 
     async function handleLoginWithPasskey() {
       const passkeyOptions = await getPasskey();

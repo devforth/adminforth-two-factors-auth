@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { isDeepStrictEqual } from 'node:util';
 import type { AdminUser, HttpExtra } from 'adminforth';
 import type { MfaConfirmationResult } from './verifyMfaConfirmation.js';
 import type { VerificationFailure, VerificationResult } from '../utils/types.js';
@@ -47,5 +48,12 @@ export class MfaRequestContext {
     const verified = await result;
     if ('error' in verified) throw new MfaVerificationError({ ...verified, actionDescription });
     return verified;
+  }
+
+  /** The check already made in this request for the same user and confirmation: a passkey response passes only once. */
+  findResult(userPk: string, confirmationResult: MfaConfirmationResult | undefined): Promise<VerificationResult> | undefined {
+    const context = this.storage.getStore();
+    if (!context || !confirmationResult || !isDeepStrictEqual(confirmationResult, context.confirmationResult)) return undefined;
+    return context.results.get(userPk);
   }
 }

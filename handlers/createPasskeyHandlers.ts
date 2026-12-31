@@ -155,8 +155,13 @@ export function createPasskeyHandlers(ctx: any) {
             HttpStatus.FORBIDDEN,
           );
         }
-        for (const id of idsToResolve) {
-          ctx.autoVerify.resolveResponse(id, { ok: true, passkeyConfirmed: verificationResult });
+        const notWaitingIds = idsToResolve.filter((id) => !ctx.autoVerify.resolveResponse(id, { ok: true, passkeyConfirmed: verificationResult }));
+        if (notWaitingIds.length) {
+          return respondWithStatus(
+            { ok: false, code: TwoFactorErrorCode.INVALID_SESSION, error: 'The action is no longer waiting for this confirmation. Run it again.' },
+            response,
+            HttpStatus.NOT_FOUND,
+          );
         }
         return { ok: true };
       } catch (error) {

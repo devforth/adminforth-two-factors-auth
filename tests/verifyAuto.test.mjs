@@ -47,3 +47,42 @@ test('verifyAuto keeps waiting for the tab on an older core whose publish resolv
 
   assert.deepEqual(await pending, { ok: true });
 });
+
+// the passkey challenge is single use, as in PasskeyService
+function passkeyPlugin() {
+  const usedChallenges = new Set();
+  const plugin = Object.assign(Object.create(TwoFactorsAuthPlugin.prototype), {
+    mfaRequestContext: new MfaRequestContext(),
+    ctx: {
+      options: {},
+      passkeyService: {
+        validateLoginChallengeCookie: async ([{ value }]) => {
+          if (usedChallenges.has(value)) return { ok: false, error: 'Invalid passkey' };
+          usedChallenges.add(value);
+          return { ok: true, decodedPasskeysCookies: { challenge: value } };
+        },
+        verifyPasskeyResponse: async ({ response }, userPk) => (
+          response === `signed by ${userPk}` ? { ok: true, passkeyConfirmed: true } : { ok: false }
+        ),
+      },
+    },
+  });
+  return plugin;
+}
+
+const passkey = () => ({ mode: 'passkey', result: { response: 'signed by user-1', origin: 'https://admin.example' } });
+
+test('verify in an action accepts the passkey which verifyAuto checked for the same request', { timeout: 1000 }, async () => {
+  const plugin = passkeyPlugin();
+  const extra = { cookies: [{ key: 'challenge', value: 'one' }] };
+  const verify = (confirmation, adminUser = user) => plugin.verify(confirmation, { adminUser, userPk: adminUser.pk, extra });
+
+  await plugin.withVerificationContext(passkey(), extra, async () => {
+    await plugin.verifyAuto(user);
+    assert.deepEqual(await verify(passkey()), { ok: true });
+    assert.equal((await verify({ ...passkey(), result: { response: 'other' } })).code, 'TWO_FACTOR_INVALID');
+    assert.equal((await verify(passkey(), { pk: 'user-2' })).code, 'TWO_FACTOR_INVALID');
+    assert.equal((await verify(undefined)).code, 'TWO_FACTOR_REQUIRED');
+  });
+  assert.equal((await verify(passkey())).code, 'TWO_FACTOR_INVALID');
+});

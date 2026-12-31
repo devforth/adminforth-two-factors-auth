@@ -99,6 +99,7 @@ export default class TwoFactorsAuthPlugin extends AdminForthPlugin {
     if (resolve) {
       resolve(data);
     }
+    return Boolean(resolve);
   }
 
   public withVerificationContext<T>(confirmationResult: MfaConfirmationResult | undefined, extra: HttpExtra, callback: () => Promise<T>) {
@@ -148,7 +149,8 @@ export default class TwoFactorsAuthPlugin extends AdminForthPlugin {
     confirmationResult: MfaConfirmationResult | undefined,
     opts: VerifyOptions
   ): Promise<VerificationResult> {
-    return verifyMfaConfirmation(this.ctx, confirmationResult, opts);
+    // no await before this lookup: verifyAuto stores the promise of this call, which must not wait for itself
+    return this.mfaRequestContext.findResult(opts.userPk, confirmationResult) ?? verifyMfaConfirmation(this.ctx, confirmationResult, opts);
   }
 
   modifyResourceConfig(adminforth: IAdminForth, resourceConfig: AdminForthResource) {
